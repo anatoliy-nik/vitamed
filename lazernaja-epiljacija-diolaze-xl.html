@@ -259,16 +259,21 @@
     .spec-card { text-align: center; padding: 14px 10px; }
     .spec-card strong { display: block; font-size: 20px; color: var(--primary); }
     .spec-card span { font-size: 12px; color: var(--text-muted); }
-    .card-contra { grid-column: 1 / -1; background: #fff8f8; border-color: #fecaca; }
+    /* Заглушки «До/После» — только для макета, на сайте не выводятся */
+    .ba-ph { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; border-radius: 8px; overflow: hidden; }
+    .ba-ph > div { aspect-ratio: 4 / 3; background: #f1f5f9; border: 1px dashed #cbd5e1; display: flex; align-items: center; justify-content: center; }
+    .ba-ph span { font-size: 13px; font-weight: 600; color: #94a3b8; letter-spacing: .02em; }
+    .card-contra { background: #fff8f8; border-color: #fecaca; }
+    .card-contra.span-2 { grid-column: span 2; }
+    .card-contra.span-3 { grid-column: span 3; }
     .card-benefit { display: flex; gap: 12px; align-items: flex-start; }
     .card-benefit .b-ico { flex: none; width: 34px; height: 34px; border-radius: 8px; background: var(--bg-accent); color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; }
     .card-benefit b { display: block; font-size: 15px; margin-bottom: 3px; }
     .card-benefit span { font-size: 13.5px; color: #334155; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chips span { background: #fff; border: 1px solid var(--border); border-radius: 100px; padding: 7px 14px; font-size: 13.5px; color: #334155; }
-    .zones-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
-    .zone-col h3 { margin-bottom: 12px; }
-    .zone-col table th, .zone-col table td { padding: 8px 10px; font-size: 14px; }
+    .price-cat { background: #e6f2f5; color: #0f766e; font-weight: 700; font-size: 15px; padding: 12px 14px; }
+    .z-price { text-align: right; white-space: nowrap; }
     .crumbs { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
     .crumbs a { color: var(--text-muted); text-decoration: none; }
     .crumbs a:hover { text-decoration: underline; }
@@ -285,7 +290,7 @@
     @media (max-width: 768px) {
       .hide-mobile { display: none !important; }
       .combo-grid { grid-template-columns: 1fr; }
-      .zones-grid { grid-template-columns: 1fr; gap: 16px; }
+      .card-contra.span-2, .card-contra.span-3 { grid-column: auto; }
       h1 { font-size: 26px; }
       h2 { font-size: 22px; }
       section { padding: 36px 0; }
@@ -312,7 +317,7 @@
       <div class="grid-2 hero-grid">
         <div>
           <h1>Лазерная эпиляция Diolaze XL<span class="brand-cyr"> (Диолейз)</span> во Всеволожске</h1>
-          <p>Гибридный аппарат InMode, где работают сразу два лазера — <b>диодный и александритовый</b>. Поэтому эпиляция берёт русые и каштановые волосы там, где обычный диодный лазер слаб, и безопасна на смуглой и загорелой коже. Клиника «Витамед» во Всеволожске — 15–20 минут от северных районов Петербурга, своя парковка.</p>
+          <p>Гибридный аппарат InMode, где работают сразу два лазера — <b>диодный и александритовый</b>: эпиляция берёт русые и каштановые волосы там, где обычный диодный лазер слаб, и безопасна на смуглой и загорелой коже. Процедуру выполняет врач-косметолог клиники «Витамед» во Всеволожске — 15–20 минут от северных районов Петербурга, своя бесплатная парковка.</p>
 
           <div class="pills">
             <div class="pill">Межбровье <span>1 100 ₽</span> · ноги <span>9 000 ₽</span></div>
@@ -336,50 +341,70 @@
     </div>
   </section>
 
-  <!-- 1.5 ПРЕИМУЩЕСТВА -->
-  <section class="bg-alt" style="padding:40px 0">
+  <!-- 2. ЗАДАЧИ / ПОКАЗАНИЯ + ПРОТИВОПОКАЗАНИЯ -->
+  <section>
     <div class="container">
-      <h2>Почему Diolaze XL, а не «просто диодный лазер»</h2>
-      <p class="subtitle">Четыре вещи, которые отличают гибридную насадку от классических лазеров для эпиляции.</p>
-      <div class="grid-2-equal">
-        <div class="card card-benefit">
-          <div class="b-ico">1</div>
-          <div><b>Два лазера в одном импульсе</b><span>Диодный и александритовый работают одновременно. Александрит «берёт» светлые и тонкие волосы, диодный — плотные и тёмные. Один аппарат закрывает весь диапазон.</span></div>
+      <h2>Какие задачи решает лазерная эпиляция</h2>
+      <p class="subtitle">Метод работает по волосяному фолликулу: подходит почти для любой зоны и любого типа кожи, но не для любых волос.</p>
+
+      <div class="grid-3" style="margin-bottom:24px">
+        <div class="card">
+          <h3>1. Волосы на лице и теле</h3>
+          <p style="font-size:14px">Верхняя губа, подбородок, щёки, шея, подмышки, руки и ноги — от отдельных зон до полной обработки.</p>
         </div>
-        <div class="card card-benefit">
-          <div class="b-ico">2</div>
-          <div><b>Любой фототип и загар</b><span>Работаем на коже I–VI типа, включая смуглую и загорелую. Свежий загар — противопоказание, но ждать «до зимы» не нужно.</span></div>
+        <div class="card">
+          <h3>2. Врастание и раздражение</h3>
+          <p style="font-size:14px">Убирает проблему врастающих волос после бритья, шугаринга и воска — вместе с постоянным раздражением кожи.</p>
         </div>
-        <div class="card card-benefit">
-          <div class="b-ico">3</div>
-          <div><b>Круглый год</b><span>Процедуры не привязаны к сезону: главное — SPF и отсутствие свежего загара, а не время года.</span></div>
+        <div class="card">
+          <h3>3. Русые и каштановые волосы</h3>
+          <p style="font-size:14px">Гибридная насадка берёт светлые и тонкие волосы там, где обычный диодный лазер работает слабо.</p>
         </div>
-        <div class="card card-benefit">
-          <div class="b-ico">4</div>
-          <div><b>Быстро и почти без боли</b><span>Скорость обработки больших зон — ноги, спина, бёдра — в разы выше, чем у старых аппаратов. 3D-охлаждение насадки до, во время и после импульса.</span></div>
+        <div class="card">
+          <h3>4. Мужские зоны</h3>
+          <p style="font-size:14px">Спина, грудь, живот, плечи, зона бороды — 33 зоны в прайсе и отдельный протокол под плотные жёсткие волосы.</p>
+        </div>
+        <div class="card card-contra span-2">
+          <h3 style="color:#991b1b">⚠️ Основные противопоказания</h3>
+          <p style="font-size:14px;margin-bottom:0">Беременность и лактация<br>Герпес, грибок, воспаление в зоне эпиляции<br>Декомпенсированный сахарный диабет<br>Острые инфекционные заболевания<br>Нарушение целостности кожи в зоне обработки<br>Свежий загар (менее 2 недель) <i>Точный допуск даёт врач на очном осмотре.</i></p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. ЗАДАЧИ / ПОКАЗАНИЯ + ПРОТИВОПОКАЗАНИЯ -->
-  <section>
+  <!-- 3. ДО И ПОСЛЕ -->
+  <section class="bg-alt">
     <div class="container">
-      <h2>Показания к лазерной эпиляции</h2>
-      <p class="subtitle">Метод работает по волосяному фолликулу: чем темнее волос и светлее кожа, тем выше эффективность. Но гибридная насадка расширяет диапазон.</p>
+      <h2>Результаты процедуры (До и После)</h2>
+      <p class="subtitle">Волоски в обработанной зоне выпадают сами в течение 1–2 недель, кожа остаётся гладкой месяцами.</p>
 
-      <div class="chips" style="margin-bottom:20px">
-          <span>Нежелательные волосы на лице и теле</span>
-          <span>Врастание волос после бритья и воска</span>
-          <span>Раздражение кожи от шугаринга и восковой депиляции</span>
-          <span>Гирсутизм (оволосение по мужскому типу у женщин)</span>
-          <span>Гипертрихоз (избыточный рост волос)</span>
-          <span>Тёмные жёсткие волосы на любых зонах</span>
-          <span>Русые и каштановые волосы средней жёсткости</span>
-          <span>Подготовка к отпуску и открытой одежде</span>
-          <span>Экономия на домашних средствах для депиляции</span>
-          <span>Фолликулит и раздражение от постоянного бритья</span>
+      <div class="grid-3">
+        <div class="card">
+          <div class="ba-ph" role="img" aria-label="Место для фото до и после: Верхняя губа"><div><span>До</span></div><div><span>После</span></div></div>
+          <div style="margin-top:10px;font-size:14px"><b>Зона:</b> Верхняя губа</div>
+        </div>
+        <div class="card">
+          <div class="ba-ph" role="img" aria-label="Место для фото до и после: Подбородок и зона бороды"><div><span>До</span></div><div><span>После</span></div></div>
+          <div style="margin-top:10px;font-size:14px"><b>Зона:</b> Подбородок и зона бороды</div>
+        </div>
+        <div class="card">
+          <div class="ba-ph" role="img" aria-label="Место для фото до и после: Подмышечная область"><div><span>До</span></div><div><span>После</span></div></div>
+          <div style="margin-top:10px;font-size:14px"><b>Зона:</b> Подмышечная область</div>
+        </div>
+        <div class="card">
+          <div class="ba-ph" role="img" aria-label="Место для фото до и после: Глубокое бикини"><div><span>До</span></div><div><span>После</span></div></div>
+          <div style="margin-top:10px;font-size:14px"><b>Зона:</b> Глубокое бикини</div>
+        </div>
+        <div class="card">
+          <div class="ba-ph" role="img" aria-label="Место для фото до и после: Голени"><div><span>До</span></div><div><span>После</span></div></div>
+          <div style="margin-top:10px;font-size:14px"><b>Зона:</b> Голени</div>
+        </div>
+        <div class="card">
+          <div class="ba-ph" role="img" aria-label="Место для фото до и после: Спина (мужчины)"><div><span>До</span></div><div><span>После</span></div></div>
+          <div style="margin-top:10px;font-size:14px"><b>Зона:</b> Спина (мужчины)</div>
+        </div>
       </div>
+      <p style="font-size:13px;color:var(--text-muted);margin-top:16px;margin-bottom:0">В макете — заглушки вместо фото. На сайте блок выводится только когда есть реальные фото: публикуем с письменного согласия пациентов, чужие фото не используем.</p>
     </div>
   </section>
 
@@ -388,13 +413,15 @@
     <div class="container">
       <div class="grid-2-equal">
         <div>
-          <h2>Как работает гибридная насадка</h2>
-          <p>Лазерный импульс проходит через кожу и поглощается меланином в волосе — не в коже. Волос нагревается, фолликул повреждается, и на его месте больше не растёт новый. <b>Два лазера в одном импульсе</b> перекрывают разные типы волос: александрит отвечает за светлые и тонкие, диодный — за тёмные и жёсткие.</p>
+          <h2>Как работает технология и почему это эффективнее обычного лазера</h2>
+          <p>Лазерный импульс проходит через кожу и поглощается меланином в волосе — не в коже. Волос нагревается, фолликул повреждается, и на его месте больше не растёт новый. <b>Два лазера в одном импульсе</b> — диодный и александритовый: александрит отвечает за светлые и тонкие волосы, диодный — за тёмные и жёсткие, поэтому один аппарат закрывает весь диапазон.</p>
           <ul style="padding-left:20px;color:#334155;margin-bottom:16px">
             <li style="margin-bottom:8px"><b>Работает по фолликулу, а не по волосу:</b> поэтому важно сбрить волос за сутки — энергия должна дойти до луковицы, а не сжечь стержень.</li>
             <li style="margin-bottom:8px"><b>Меланин — мишень:</b> чем контрастнее волос к коже, тем эффективнее. На седых и очень светлых волосах метод не работает.</li>
             <li style="margin-bottom:8px"><b>Фазы роста:</b> лазер «видит» только волосы в активной фазе — их около 20–30%. Поэтому нужен курс, а не одна процедура.</li>
-            <li style="margin-bottom:8px"><b>Охлаждение 3D:</b> контактная насадка охлаждает кожу до, во время и после импульса — это и есть комфорт без анестезии.</li>
+            <li style="margin-bottom:8px"><b>Диодный или александритовый?</b> Диодный (808 нм) лучше берёт тёмные и жёсткие волосы, но слабее на светлых; александритовый (755 нм) сильнее на русых и тонких, но хуже на смуглой коже. В Diolaze XL оба импульса идут одновременно — выбирать между ними не нужно, аппарат закрывает весь диапазон.</li>
+            <li style="margin-bottom:8px"><b>Круглый год и любой фототип:</b> I–VI тип кожи, включая смуглую и загорелую. Свежий загар — противопоказание, но ждать «до зимы» не нужно.</li>
+            <li style="margin-bottom:8px"><b>Быстро и без анестезии:</b> 3D-охлаждение насадки до, во время и после импульса плюс крупное пятно — полные ноги за один визит.</li>
           </ul>
         </div>
 
@@ -416,102 +443,341 @@
   <section id="prices" class="bg-alt">
     <div class="container">
       <h2>Цены на лазерную эпиляцию</h2>
-      <p class="subtitle">Цена — за одну процедуру в указанной зоне. В стоимость входят гель, охлаждение и работа врача.</p>
+      <p class="subtitle">Цена — за одну процедуру в указанной зоне. В стоимость входят гель, охлаждение и работа врача. Чтобы записаться, нажмите на нужную зону.</p>
 
-      <div class="zones-grid">
-      <div class="zone-col">
-        <h3>Женщины</h3>
-        <div class="table-wrap">
-        <table>
-          <thead><tr><th>Зона</th><th style="text-align:right">Цена</th></tr></thead>
-          <tbody>
-          <tr><td colspan="2" class="price-group-title">Лицо</td></tr>
-          <tr><td>Верхняя губа</td><td class="z-price">1 500 ₽</td></tr>
-          <tr><td>Подбородок</td><td class="z-price">1 500 ₽</td></tr>
-          <tr><td>Бакенбарды</td><td class="z-price">1 500 ₽</td></tr>
-          <tr><td>Щёки</td><td class="z-price">1 500 ₽</td></tr>
-          <tr><td>Лоб</td><td class="z-price">1 500 ₽</td></tr>
-          <tr><td>Межбровье</td><td class="z-price">1 100 ₽</td></tr>
-          <tr><td>Лицо полностью</td><td class="z-price">5 000 ₽</td></tr>
-          <tr><td colspan="2" class="price-group-title">Шея и декольте</td></tr>
-          <tr><td>Ушные раковины</td><td class="z-price">1 100 ₽</td></tr>
-          <tr><td>Шея, передняя поверхность</td><td class="z-price">1 500 ₽</td></tr>
-          <tr><td>Шея, задняя поверхность</td><td class="z-price">1 500 ₽</td></tr>
-          <tr><td>Декольте</td><td class="z-price">2 600 ₽</td></tr>
-          <tr><td colspan="2" class="price-group-title">Руки и корпус</td></tr>
-          <tr><td>Ареолы сосков</td><td class="z-price">1 100 ₽</td></tr>
-          <tr><td>Подмышечная область</td><td class="z-price">2 500 ₽</td></tr>
-          <tr><td>Предплечья</td><td class="z-price">2 600 ₽</td></tr>
-          <tr><td>Руки полностью</td><td class="z-price">4 500 ₽</td></tr>
-          <tr><td>Фаланги пальцев</td><td class="z-price">1 300 ₽</td></tr>
-          <tr><td>Тыльная поверхность кистей</td><td class="z-price">1 500 ₽</td></tr>
-          <tr><td colspan="2" class="price-group-title">Живот и спина</td></tr>
-          <tr><td>Белая линия живота</td><td class="z-price">1 900 ₽</td></tr>
-          <tr><td>Живот</td><td class="z-price">3 000 ₽</td></tr>
-          <tr><td>Спина полностью</td><td class="z-price">4 100 ₽</td></tr>
-          <tr><td>Поясничная область</td><td class="z-price">2 200 ₽</td></tr>
-          <tr><td colspan="2" class="price-group-title">Ноги и бикини</td></tr>
-          <tr><td>Ягодицы</td><td class="z-price">3 000 ₽</td></tr>
-          <tr><td>Бёдра</td><td class="z-price">3 000 ₽</td></tr>
-          <tr><td>Голени</td><td class="z-price">4 500 ₽</td></tr>
-          <tr><td>Колени</td><td class="z-price">2 600 ₽</td></tr>
-          <tr><td>Ноги полностью</td><td class="z-price">9 000 ₽</td></tr>
-          <tr><td>Классическое бикини по линии белья</td><td class="z-price">2 500 ₽</td></tr>
-          <tr><td>Глубокое бикини</td><td class="z-price">3 000 ₽</td></tr>
-          <tr><td>Глубокое бикини + перианальная область</td><td class="z-price">4 500 ₽</td></tr>
-          <tr><td>Перианальная область</td><td class="z-price">1 500 ₽</td></tr>
-          </tbody>
-        </table>
-        </div>
-      </div>
-      <div class="zone-col">
-        <h3>Мужчины</h3>
-        <div class="table-wrap">
-        <table>
-          <thead><tr><th>Зона</th><th style="text-align:right">Цена</th></tr></thead>
-          <tbody>
-          <tr><td colspan="2" class="price-group-title">Лицо</td></tr>
-          <tr><td>Верхняя губа</td><td class="z-price">2 000 ₽</td></tr>
-          <tr><td>Подбородок</td><td class="z-price">1 900 ₽</td></tr>
-          <tr><td>Бакенбарды</td><td class="z-price">2 600 ₽</td></tr>
-          <tr><td>Щёки</td><td class="z-price">2 200 ₽</td></tr>
-          <tr><td>Лоб</td><td class="z-price">1 900 ₽</td></tr>
-          <tr><td>Межбровье</td><td class="z-price">1 500 ₽</td></tr>
-          <tr><td>Лицо полностью</td><td class="z-price">6 000 ₽</td></tr>
-          <tr><td colspan="2" class="price-group-title">Шея и грудь</td></tr>
-          <tr><td>Ушные раковины</td><td class="z-price">1 500 ₽</td></tr>
-          <tr><td>Шея, передняя поверхность</td><td class="z-price">1 900 ₽</td></tr>
-          <tr><td>Шея, задняя поверхность</td><td class="z-price">2 600 ₽</td></tr>
-          <tr><td>Грудь, передняя поверхность, 1 категория</td><td class="z-price">3 800 ₽</td></tr>
-          <tr><td>Грудь, передняя поверхность, 2 категория</td><td class="z-price">5 200 ₽</td></tr>
-          <tr><td>Ареолы сосков</td><td class="z-price">1 900 ₽</td></tr>
-          <tr><td colspan="2" class="price-group-title">Руки и корпус</td></tr>
-          <tr><td>Подмышечная область</td><td class="z-price">3 800 ₽</td></tr>
-          <tr><td>Предплечья</td><td class="z-price">3 800 ₽</td></tr>
-          <tr><td>Руки полностью</td><td class="z-price">6 000 ₽</td></tr>
-          <tr><td>Фаланги пальцев</td><td class="z-price">1 500 ₽</td></tr>
-          <tr><td>Тыльная поверхность кистей</td><td class="z-price">2 600 ₽</td></tr>
-          <tr><td>Белая линия живота</td><td class="z-price">2 600 ₽</td></tr>
-          <tr><td>Живот</td><td class="z-price">4 500 ₽</td></tr>
-          <tr><td colspan="2" class="price-group-title">Спина</td></tr>
-          <tr><td>Спина полностью, 1 категория</td><td class="z-price">5 600 ₽</td></tr>
-          <tr><td>Спина полностью, 2 категория</td><td class="z-price">7 500 ₽</td></tr>
-          <tr><td>Верхняя треть спины, надплечья</td><td class="z-price">4 500 ₽</td></tr>
-          <tr><td>Поясничная область</td><td class="z-price">3 400 ₽</td></tr>
-          <tr><td colspan="2" class="price-group-title">Ноги и бикини</td></tr>
-          <tr><td>Ягодицы</td><td class="z-price">4 500 ₽</td></tr>
-          <tr><td>Бёдра</td><td class="z-price">5 200 ₽</td></tr>
-          <tr><td>Голени</td><td class="z-price">6 800 ₽</td></tr>
-          <tr><td>Колени</td><td class="z-price">3 000 ₽</td></tr>
-          <tr><td>Ноги полностью</td><td class="z-price">11 300 ₽</td></tr>
-          <tr><td>Классическое бикини по линии белья</td><td class="z-price">4 500 ₽</td></tr>
-          <tr><td>Глубокое бикини</td><td class="z-price">5 600 ₽</td></tr>
-          <tr><td>Глубокое бикини + перианальная область</td><td class="z-price">6 700 ₽</td></tr>
-          <tr><td>Перианальная область</td><td class="z-price">2 600 ₽</td></tr>
-          </tbody>
-        </table>
-        </div>
-      </div>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Услуга</th><th style="text-align:right">Цена</th><th></th></tr></thead>
+        <tbody>
+          <tr><td colspan="3" class="price-cat">Женщины</td></tr>
+          <tr><td colspan="3" class="price-group-title">Лицо</td></tr>
+          <tr>
+            <td>Верхняя губа</td>
+            <td class="z-price">1 500 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Подбородок</td>
+            <td class="z-price">1 500 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Бакенбарды</td>
+            <td class="z-price">1 500 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Щёки</td>
+            <td class="z-price">1 500 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Лоб</td>
+            <td class="z-price">1 500 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Межбровье</td>
+            <td class="z-price">1 100 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Лицо полностью</td>
+            <td class="z-price">5 000 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr><td colspan="3" class="price-group-title">Шея и декольте</td></tr>
+          <tr>
+            <td>Ушные раковины</td>
+            <td class="z-price">1 100 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Шея, передняя поверхность</td>
+            <td class="z-price">1 500 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Шея, задняя поверхность</td>
+            <td class="z-price">1 500 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Декольте</td>
+            <td class="z-price">2 600 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr><td colspan="3" class="price-group-title">Руки и корпус</td></tr>
+          <tr>
+            <td>Ареолы сосков</td>
+            <td class="z-price">1 100 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Подмышечная область</td>
+            <td class="z-price">2 500 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Предплечья</td>
+            <td class="z-price">2 600 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Руки полностью</td>
+            <td class="z-price">4 500 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Фаланги пальцев</td>
+            <td class="z-price">1 300 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Тыльная поверхность кистей</td>
+            <td class="z-price">1 500 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr><td colspan="3" class="price-group-title">Живот и спина</td></tr>
+          <tr>
+            <td>Белая линия живота</td>
+            <td class="z-price">1 900 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Живот</td>
+            <td class="z-price">3 000 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Спина полностью</td>
+            <td class="z-price">4 100 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Поясничная область</td>
+            <td class="z-price">2 200 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr><td colspan="3" class="price-group-title">Ноги и бикини</td></tr>
+          <tr>
+            <td>Ягодицы</td>
+            <td class="z-price">3 000 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Бёдра</td>
+            <td class="z-price">3 000 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Голени</td>
+            <td class="z-price">4 500 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Колени</td>
+            <td class="z-price">2 600 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Ноги полностью</td>
+            <td class="z-price">9 000 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Классическое бикини по линии белья</td>
+            <td class="z-price">2 500 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Глубокое бикини</td>
+            <td class="z-price">3 000 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Глубокое бикини + перианальная область</td>
+            <td class="z-price">4 500 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Перианальная область</td>
+            <td class="z-price">1 500 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr><td colspan="3" class="price-cat">Мужчины</td></tr>
+          <tr><td colspan="3" class="price-group-title">Лицо</td></tr>
+          <tr>
+            <td>Верхняя губа</td>
+            <td class="z-price">2 000 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Подбородок</td>
+            <td class="z-price">1 900 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Бакенбарды</td>
+            <td class="z-price">2 600 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Щёки</td>
+            <td class="z-price">2 200 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Лоб</td>
+            <td class="z-price">1 900 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Межбровье</td>
+            <td class="z-price">1 500 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Лицо полностью</td>
+            <td class="z-price">6 000 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr><td colspan="3" class="price-group-title">Шея и грудь</td></tr>
+          <tr>
+            <td>Ушные раковины</td>
+            <td class="z-price">1 500 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Шея, передняя поверхность</td>
+            <td class="z-price">1 900 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Шея, задняя поверхность</td>
+            <td class="z-price">2 600 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Грудь, передняя поверхность, 1 категория</td>
+            <td class="z-price">3 800 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Грудь, передняя поверхность, 2 категория</td>
+            <td class="z-price">5 200 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Ареолы сосков</td>
+            <td class="z-price">1 900 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr><td colspan="3" class="price-group-title">Руки и корпус</td></tr>
+          <tr>
+            <td>Подмышечная область</td>
+            <td class="z-price">3 800 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Предплечья</td>
+            <td class="z-price">3 800 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Руки полностью</td>
+            <td class="z-price">6 000 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Фаланги пальцев</td>
+            <td class="z-price">1 500 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Тыльная поверхность кистей</td>
+            <td class="z-price">2 600 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Белая линия живота</td>
+            <td class="z-price">2 600 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Живот</td>
+            <td class="z-price">4 500 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr><td colspan="3" class="price-group-title">Спина</td></tr>
+          <tr>
+            <td>Спина полностью, 1 категория</td>
+            <td class="z-price">5 600 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Спина полностью, 2 категория</td>
+            <td class="z-price">7 500 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Верхняя треть спины, надплечья</td>
+            <td class="z-price">4 500 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Поясничная область</td>
+            <td class="z-price">3 400 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr><td colspan="3" class="price-group-title">Ноги и бикини</td></tr>
+          <tr>
+            <td>Ягодицы</td>
+            <td class="z-price">4 500 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Бёдра</td>
+            <td class="z-price">5 200 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Голени</td>
+            <td class="z-price">6 800 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Колени</td>
+            <td class="z-price">3 000 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Ноги полностью</td>
+            <td class="z-price">11 300 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Классическое бикини по линии белья</td>
+            <td class="z-price">4 500 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Глубокое бикини</td>
+            <td class="z-price">5 600 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Глубокое бикини + перианальная область</td>
+            <td class="z-price">6 700 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Перианальная область</td>
+            <td class="z-price">2 600 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+        </tbody>
+      </table>
       </div>
       <p class="unit-note"><b>Категории 1 и 2</b> у зон груди и спины — это площадь и густота волос: врач определяет категорию на осмотре. Цена указана за одну процедуру; курс — 6–8 процедур с перерывом 4–6 недель, оплата по факту каждого визита.</p>
     </div>
@@ -520,7 +786,7 @@
   <!-- 6. ПРОЦЕДУРА + ПОДГОТОВКА + РЕАБИЛИТАЦИЯ -->
   <section>
     <div class="container">
-      <h2>Как проходит процедура и что делать до и после</h2>
+      <h2>Как проходит процедура и восстановление</h2>
       <p class="subtitle">Визит занимает от 15 минут (межбровье) до часа (ноги полностью) — вместе с подготовкой кожи.</p>
 
       <div class="grid-4" style="margin-bottom:24px">
@@ -548,7 +814,7 @@
 
       <div class="grid-2-equal" style="margin-bottom:24px">
         <div class="card bg-alt">
-          <h3>📋 Подготовка: без неё процедура не сработает</h3>
+          <h3>📋 Подготовка к процедуре</h3>
           <ul style="padding-left:18px;font-size:14px;color:#334155">
             <li><b>За сутки:</b> сбрить волосы в зоне. Длина волоска — не больше 1 мм: энергия должна дойти до луковицы, а не сжечь стержень.</li>
             <li><b>За 1–2 недели:</b> не загорать, не посещать солярий, не делать восковую депиляцию и шугаринг в этой зоне.</li>
@@ -556,7 +822,7 @@
           </ul>
         </div>
         <div class="card bg-alt">
-          <h3>🌿 Уход после процедуры</h3>
+          <h3>🌿 Реабилитация и уход после</h3>
           <ul style="padding-left:18px;font-size:14px;color:#334155">
             <li><b>Первые сутки:</b> не мочить кожу, не тереть, не наносить косметику на зону.</li>
             <li><b>48 часов:</b> без бани, сауны и горячей ванны.</li>
@@ -584,38 +850,10 @@
     </div>
   </section>
 
-  <!-- 7. СОЧЕТАНИЕ -->
-  <section class="bg-alt">
-    <div class="container">
-      <h2>С чем сочетать и чем заменить</h2>
-      <p class="subtitle">Эпиляция решает только задачу волос. Остальное — соседние процедуры, их можно планировать в той же клинике.</p>
-      <div class="combo-grid">
-        <div class="combo-item">
-          <b>Уходовые чистки</b><span>Лазер не трогает поры и чёрные точки. Чистку планируют не раньше чем через 5–7 дней после эпиляции.</span>
-        </div>
-        <div class="combo-item">
-          <b>Фотоомоложение Lumecca</b><span>Пигментация и сосудистые звёздочки. Хорошо идёт после курса эпиляции на лице — кожа ровнее по тону.</span>
-        </div>
-        <div class="combo-item">
-          <b>Пилинги</b><span>Выравнивают рельеф и предотвращают врастание волос между процедурами. Не раньше чем через неделю после лазера.</span>
-        </div>
-        <div class="combo-item">
-          <b>Биоревитализация</b><span>Увлажнение после курса: лазер сушит кожу, особенно на ногах и в зоне бикини.</span>
-        </div>
-        <div class="combo-item">
-          <b>Приём косметолога</b><span>Если не уверены, подойдёт ли лазер именно вам (седые волосы, гормональные причины роста) — начните с консультации.</span>
-        </div>
-        <div class="combo-item">
-          <b>Лечение гипергидроза</b><span>Часто идёт в паре с эпиляцией подмышек: одна зона, два запроса — волосы и потливость.</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- 8. ВРАЧИ + ПРОМЕЖУТОЧНЫЙ CTA -->
   <section>
     <div class="container">
-      <h2>Кто выполняет эпиляцию</h2>
+      <h2>Кто проводит процедуру</h2>
       <p class="subtitle">Клиника «Витамед» — лицензия № ЛО-47-01-001926, выдана комитетом по здравоохранению Ленинградской области 30 июля 2018 г.</p>
 
       <div class="grid-2-equal">
@@ -652,16 +890,19 @@
       <div class="grid-2-equal" style="align-items:start;margin-bottom:52px">
         <div>
           <h2>Вопросы и ответы</h2>
-          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Это больно?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Ощущения — как щелчки тёплой резинкой, на чувствительных зонах (бикини, подмышки) чуть заметнее. Анестезия не нужна: насадка охлаждает кожу до, во время и после импульса. Если чувствительность высокая, врач снижает энергию и увеличивает число проходов.</p></details>
-          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Сколько стоит лазерная эпиляция в «Витамед»?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">От 1 100 ₽ — межбровье и ушные раковины, до 9 000 ₽ — ноги полностью у женщин и 11 300 ₽ у мужчин. Полный прайс по 30 женским и 33 мужским зонам — в таблице выше. Цена указана за одну процедуру, курс оплачивается по факту каждого визита.</p></details>
-          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Сколько процедур нужно и с каким перерывом?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Обычно 6–8 процедур с интервалом 4–6 недель. Причина в фазах роста: лазер повреждает только волосы в активной фазе, а это 20–30% от общего числа. После полного курса рост останавливается у 67% волос, остальные становятся тоньше и светлее.</p></details>
-          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Подойдёт ли мне, если волосы светлые?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Гибридная насадка Diolaze XL работает и с русыми, и с каштановыми волосами средней жёсткости — это её главное отличие от обычного диодного лазера. Но на седых, очень светлых и пушковых волосах лазер не работает: мишени (меланина) в них нет. На осмотре врач проверит именно ваши волосы.</p></details>
-          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Можно ли делать летом и на загорелой коже?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Да. Diolaze XL работает на фототипах I–VI, включая смуглую кожу. Свежий загар (менее 2 недель) — противопоказание, но ждать зимы не нужно: достаточно SPF и перерыва после отпуска. Процедуры выполняются круглый год.</p></details>
-          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Что будет, если не сбрить волосы перед процедурой?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Эффективность упадёт: импульс потратится на стержень волоса над кожей, а не дойдёт до луковицы. Кроме того, возможен перегрев и дискомфорт. Поэтому правило простое: за сутки — станок, длина волоска не больше 1 мм.</p></details>
-          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Волосы после процедуры выпадают сразу?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Нет. В течение 1–2 недель волосы в обработанной зоне выпадают сами — не выдёргивайте их пинцетом и не делайте воск. Между процедурами можно бриться, но не выщипывать.</p></details>
-          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Можно ли делать эпиляцию при беременности?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Нет, беременность и лактация — противопоказание. Планировать курс можно после окончания кормления.</p></details>
-          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Далеко ли ехать из Петербурга?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Нет: от Ржевки и Ручьёв — 10–15 минут по Колтушскому шоссе, от Гражданки, Пискарёвки и Мурино — 20–25. Своя бесплатная парковка у входа.</p></details>
-          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Какие противопоказания?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Беременность и лактация, герпес, грибок и воспаление в зоне эпиляции, декомпенсированный диабет, острые инфекции, повреждения кожи, свежий загар. Полный список — в блоке выше; окончательно решает врач на осмотре.</p></details>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Это больно?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Ощущения — как щелчки тёплой резинкой по коже. На ногах и руках почти не чувствуется, на глубоком бикини и в подмышках ощутимее — там кожа тоньше и волос жёстче. Анестезия не нужна: насадка охлаждает кожу до, во время и после импульса (3D-охлаждение). Если чувствительность высокая, врач снижает энергию и делает больше проходов — результат тот же, дискомфорта меньше.</p></details>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Сколько процедур нужно и это навсегда?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Обычно 6–8 процедур с перерывом 4–6 недель. Лазер повреждает только волосы в активной фазе роста, а их одновременно 20–30% — поэтому за один раз убрать всё невозможно физически. После полного курса рост прекращается у 67% волос, остальные становятся тоньше и светлее. Полностью «навсегда» гарантировать нельзя: гормональные изменения могут вернуть часть волос, но это единицы, а не прежняя щетина.</p></details>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Сколько сеансов нужно на бикини, подмышки и ноги?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Ориентир: подмышки — 6–8 процедур, глубокое бикини — 7–10 (зона гормонозависимая, волос плотнее), голени — 6–7, ноги полностью — 7–9, лицо — 8–10. Точное число врач называет после осмотра: оно зависит от плотности и цвета волос, а не от площади зоны.</p></details>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Когда будет виден результат и сколько держится эффект?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Покраснение вокруг фолликулов проходит за 1–2 часа, а волоски в обработанной зоне выпадают сами в течение 1–2 недель — это первый видимый результат. Кожа остаётся гладкой 1–3 месяца, затем начинают отрастать волосы, которые были в «спящей» фазе, — поэтому и нужен курс. После полного курса результат держится от 1 года; раз в 6–12 месяцев может понадобиться поддерживающая процедура.</p></details>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Можно ли делать летом и после загара?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Да, Diolaze XL работает на фототипах I–VI, включая смуглую и загорелую кожу, и процедуры выполняются круглый год. Одно ограничение: после свежего загара нужно подождать 2 недели, пока кожа не вернётся к обычному тону — иначе возможен ожог и пигментные пятна. Перед отпуском курс планируют так, чтобы последняя процедура была не позже чем за 2 недели.</p></details>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Как подготовиться к первой процедуре?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">За сутки сбрить волосы в зоне станком — длина волоска не больше 1 мм. За 1–2 недели не загорать и не делать воск или шугаринг. В день визита не наносить кремы, дезодорант и масла на зону. Прийти лучше в свободной одежде, которая не трёт обработанное место. Всё остальное — гель, очки, охлаждение — делает врач на месте.</p></details>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Диодный или александритовый лазер — какой лучше?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">По отдельности у каждого есть предел: диодный (808 нм) лучше берёт тёмные и жёсткие волосы, но слабее на светлых; александритовый (755 нм) сильнее на русых и тонких, но хуже работает на смуглой коже. Diolaze XL даёт оба импульса одновременно, поэтому закрывает весь диапазон и не требует выбирать между «для тёмных» и «для светлых». Именно поэтому мы работаем на гибридной насадке, а не на обычном диодном лазере.</p></details>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>А седые волосы лазер убирает?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Нет. Лазер нагревает меланин — пигмент в волосе, а в седых и очень светлых волосах его нет. Метод на них не работает физически, никакой аппарат этого не изменит. Если у вас седые волосы, честнее сразу сказать: электроэпиляция или бритьё. На осмотре врач проверит ваши волосы и скажет прямо.</p></details>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Это вредно для здоровья?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Лазер действует на глубине до 3–4 мм и только на волосяной фолликул — на внутренние органы, щитовидную железу и репродуктивную функцию он повлиять не может. Это подтверждённая и широко применяемая методика. Реальные риски другие и локальные: ожог при свежем загаре, пигментация у смуглой кожи при неверно подобранной энергии, герпес после процедуры на лице. Всё это снимается подбором параметров и подготовкой — поэтому процедуру делает врач, а не «мастер».</p></details>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Со скольки лет можно делать?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">С 18 лет. До совершеннолетия — только с письменного согласия родителей и по медицинским показаниям (например, гирсутизм). Верхнего ограничения нет: в 60 лет процедура так же эффективна, если нет противопоказаний.</p></details>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Какие противопоказания?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Беременность и лактация, герпес, грибок и воспаление в зоне эпиляции, декомпенсированный сахарный диабет, острые инфекции, повреждения кожи, свежий загар. Осторожно — при варикозе: зоны с расширенными венами обходят. Полный список — в блоке выше; окончательно решает врач на осмотре.</p></details>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Далеко ли ехать из Петербурга?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Нет: от Ржевки и Ручьёв — 10–15 минут по Колтушскому шоссе, от Гражданки, Пискарёвки и Мурино — 20–25, от Кудрово — 25–30. Своя бесплатная парковка у входа, кабинет на первом этаже.</p></details>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Сколько стоит лазерная эпиляция в «Витамед»?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">От 1 100 ₽ — межбровье и ушные раковины, до 9 000 ₽ — ноги полностью у женщин и 11 300 ₽ у мужчин. Бикини: классическое 2 500 ₽, глубокое 3 000 ₽, глубокое с перианальной зоной 4 500 ₽. Подмышки — 2 500 ₽. Полный прайс по 30 женским и 33 мужским зонам — в таблице выше; цена за одну процедуру, курс оплачивается по визитам.</p></details>
         </div>
 
         <div>
@@ -761,8 +1002,9 @@
 
           <div>
             <form data-ajax-form="1" novalidate>
-              <input type="hidden" name="WEB_FORM_ID" value="[ID формы]">
-              <input type="hidden" name="sessid" value="[sessid]">
+              <!-- WEB_FORM_ID и sessid подставляются на боевом сайте при подключении к Битриксу -->
+              <input type="hidden" name="WEB_FORM_ID" value="">
+              <input type="hidden" name="sessid" value="">
               <input type="hidden" name="PROCEDURE" value="Лазерная эпиляция Diolaze XL">
               <div class="form-field">
                 <label for="zf-name">Как вас зовут</label>
@@ -773,7 +1015,7 @@
                 <input id="zf-phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required>
               </div>
               <button type="submit" class="btn" style="width:100%;margin-top:4px">Записаться на консультацию</button>
-              <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="/policy/">политикой обработки персональных данных</a>. Перезвоним в течение рабочего дня, в часы работы клиники.</p>
+              <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="/politika-konfidentsialnosti/">политикой обработки персональных данных</a>. Перезвоним в течение рабочего дня, в часы работы клиники.</p>
             </form>
           </div>
         </div>
@@ -870,71 +1112,79 @@
    "name": "Это больно?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Ощущения — как щелчки тёплой резинкой, на чувствительных зонах (бикини, подмышки) чуть заметнее. Анестезия не нужна: насадка охлаждает кожу до, во время и после импульса. Если чувствительность высокая, врач снижает энергию и увеличивает число проходов."
+    "text": "Ощущения — как щелчки тёплой резинкой по коже. На ногах и руках почти не чувствуется, на глубоком бикини и в подмышках ощутимее — там кожа тоньше и волос жёстче. Анестезия не нужна: насадка охлаждает кожу до, во время и после импульса (3D-охлаждение). Если чувствительность высокая, врач снижает энергию и делает больше проходов — результат тот же, дискомфорта меньше."
    }
   },
   {
    "@type": "Question",
-   "name": "Сколько стоит лазерная эпиляция в «Витамед»?",
+   "name": "Сколько процедур нужно и это навсегда?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "От 1 100 ₽ — межбровье и ушные раковины, до 9 000 ₽ — ноги полностью у женщин и 11 300 ₽ у мужчин. Полный прайс по 30 женским и 33 мужским зонам — в таблице выше. Цена указана за одну процедуру, курс оплачивается по факту каждого визита."
+    "text": "Обычно 6–8 процедур с перерывом 4–6 недель. Лазер повреждает только волосы в активной фазе роста, а их одновременно 20–30% — поэтому за один раз убрать всё невозможно физически. После полного курса рост прекращается у 67% волос, остальные становятся тоньше и светлее. Полностью «навсегда» гарантировать нельзя: гормональные изменения могут вернуть часть волос, но это единицы, а не прежняя щетина."
    }
   },
   {
    "@type": "Question",
-   "name": "Сколько процедур нужно и с каким перерывом?",
+   "name": "Сколько сеансов нужно на бикини, подмышки и ноги?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Обычно 6–8 процедур с интервалом 4–6 недель. Причина в фазах роста: лазер повреждает только волосы в активной фазе, а это 20–30% от общего числа. После полного курса рост останавливается у 67% волос, остальные становятся тоньше и светлее."
+    "text": "Ориентир: подмышки — 6–8 процедур, глубокое бикини — 7–10 (зона гормонозависимая, волос плотнее), голени — 6–7, ноги полностью — 7–9, лицо — 8–10. Точное число врач называет после осмотра: оно зависит от плотности и цвета волос, а не от площади зоны."
    }
   },
   {
    "@type": "Question",
-   "name": "Подойдёт ли мне, если волосы светлые?",
+   "name": "Когда будет виден результат и сколько держится эффект?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Гибридная насадка Diolaze XL работает и с русыми, и с каштановыми волосами средней жёсткости — это её главное отличие от обычного диодного лазера. Но на седых, очень светлых и пушковых волосах лазер не работает: мишени (меланина) в них нет. На осмотре врач проверит именно ваши волосы."
+    "text": "Покраснение вокруг фолликулов проходит за 1–2 часа, а волоски в обработанной зоне выпадают сами в течение 1–2 недель — это первый видимый результат. Кожа остаётся гладкой 1–3 месяца, затем начинают отрастать волосы, которые были в «спящей» фазе, — поэтому и нужен курс. После полного курса результат держится от 1 года; раз в 6–12 месяцев может понадобиться поддерживающая процедура."
    }
   },
   {
    "@type": "Question",
-   "name": "Можно ли делать летом и на загорелой коже?",
+   "name": "Можно ли делать летом и после загара?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Да. Diolaze XL работает на фототипах I–VI, включая смуглую кожу. Свежий загар (менее 2 недель) — противопоказание, но ждать зимы не нужно: достаточно SPF и перерыва после отпуска. Процедуры выполняются круглый год."
+    "text": "Да, Diolaze XL работает на фототипах I–VI, включая смуглую и загорелую кожу, и процедуры выполняются круглый год. Одно ограничение: после свежего загара нужно подождать 2 недели, пока кожа не вернётся к обычному тону — иначе возможен ожог и пигментные пятна. Перед отпуском курс планируют так, чтобы последняя процедура была не позже чем за 2 недели."
    }
   },
   {
    "@type": "Question",
-   "name": "Что будет, если не сбрить волосы перед процедурой?",
+   "name": "Как подготовиться к первой процедуре?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Эффективность упадёт: импульс потратится на стержень волоса над кожей, а не дойдёт до луковицы. Кроме того, возможен перегрев и дискомфорт. Поэтому правило простое: за сутки — станок, длина волоска не больше 1 мм."
+    "text": "За сутки сбрить волосы в зоне станком — длина волоска не больше 1 мм. За 1–2 недели не загорать и не делать воск или шугаринг. В день визита не наносить кремы, дезодорант и масла на зону. Прийти лучше в свободной одежде, которая не трёт обработанное место. Всё остальное — гель, очки, охлаждение — делает врач на месте."
    }
   },
   {
    "@type": "Question",
-   "name": "Волосы после процедуры выпадают сразу?",
+   "name": "Диодный или александритовый лазер — какой лучше?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Нет. В течение 1–2 недель волосы в обработанной зоне выпадают сами — не выдёргивайте их пинцетом и не делайте воск. Между процедурами можно бриться, но не выщипывать."
+    "text": "По отдельности у каждого есть предел: диодный (808 нм) лучше берёт тёмные и жёсткие волосы, но слабее на светлых; александритовый (755 нм) сильнее на русых и тонких, но хуже работает на смуглой коже. Diolaze XL даёт оба импульса одновременно, поэтому закрывает весь диапазон и не требует выбирать между «для тёмных» и «для светлых». Именно поэтому мы работаем на гибридной насадке, а не на обычном диодном лазере."
    }
   },
   {
    "@type": "Question",
-   "name": "Можно ли делать эпиляцию при беременности?",
+   "name": "А седые волосы лазер убирает?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Нет, беременность и лактация — противопоказание. Планировать курс можно после окончания кормления."
+    "text": "Нет. Лазер нагревает меланин — пигмент в волосе, а в седых и очень светлых волосах его нет. Метод на них не работает физически, никакой аппарат этого не изменит. Если у вас седые волосы, честнее сразу сказать: электроэпиляция или бритьё. На осмотре врач проверит ваши волосы и скажет прямо."
    }
   },
   {
    "@type": "Question",
-   "name": "Далеко ли ехать из Петербурга?",
+   "name": "Это вредно для здоровья?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Нет: от Ржевки и Ручьёв — 10–15 минут по Колтушскому шоссе, от Гражданки, Пискарёвки и Мурино — 20–25. Своя бесплатная парковка у входа."
+    "text": "Лазер действует на глубине до 3–4 мм и только на волосяной фолликул — на внутренние органы, щитовидную железу и репродуктивную функцию он повлиять не может. Это подтверждённая и широко применяемая методика. Реальные риски другие и локальные: ожог при свежем загаре, пигментация у смуглой кожи при неверно подобранной энергии, герпес после процедуры на лице. Всё это снимается подбором параметров и подготовкой — поэтому процедуру делает врач, а не «мастер»."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Со скольки лет можно делать?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "С 18 лет. До совершеннолетия — только с письменного согласия родителей и по медицинским показаниям (например, гирсутизм). Верхнего ограничения нет: в 60 лет процедура так же эффективна, если нет противопоказаний."
    }
   },
   {
@@ -942,12 +1192,28 @@
    "name": "Какие противопоказания?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Беременность и лактация, герпес, грибок и воспаление в зоне эпиляции, декомпенсированный диабет, острые инфекции, повреждения кожи, свежий загар. Полный список — в блоке выше; окончательно решает врач на осмотре."
+    "text": "Беременность и лактация, герпес, грибок и воспаление в зоне эпиляции, декомпенсированный сахарный диабет, острые инфекции, повреждения кожи, свежий загар. Осторожно — при варикозе: зоны с расширенными венами обходят. Полный список — в блоке выше; окончательно решает врач на осмотре."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Далеко ли ехать из Петербурга?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Нет: от Ржевки и Ручьёв — 10–15 минут по Колтушскому шоссе, от Гражданки, Пискарёвки и Мурино — 20–25, от Кудрово — 25–30. Своя бесплатная парковка у входа, кабинет на первом этаже."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Сколько стоит лазерная эпиляция в «Витамед»?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "От 1 100 ₽ — межбровье и ушные раковины, до 9 000 ₽ — ноги полностью у женщин и 11 300 ₽ у мужчин. Бикини: классическое 2 500 ₽, глубокое 3 000 ₽, глубокое с перианальной зоной 4 500 ₽. Подмышки — 2 500 ₽. Полный прайс по 30 женским и 33 мужским зонам — в таблице выше; цена за одну процедуру, курс оплачивается по визитам."
    }
   }
  ]
 }
 </script>
 
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a632c4b71f17ee05',t:'MTc5NjEzNTIwMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a632c4b71f17ee05',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6331fa0befac23b',t:'MTc5NjEzODkyNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6331fa0befac23b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
