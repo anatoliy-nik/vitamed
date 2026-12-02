@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Приём косметолога во Всеволожске — консультация 1 000 ₽</title>
+<meta name="description" content="Приём врача-косметолога во Всеволожске, 15–20 минут от Петербурга. Осмотр кожи, разбор жалоб, план процедур. Консультация 1 000 ₽, по акции для новых пациентов — бесплатно.">
+<link rel="canonical" href="https://vitamed-vsev.ru/services/cosmetologija/priem-kosmetologa/">
+<style>
+:root {
+      --bg-main: #ffffff;
+      --bg-alt: #f4f7f9;
+      --bg-accent: #e6f2f5;
+      --bg-dark: #1e293b;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --primary: #0f766e;
+      --border: #cbd5e1;
+      --ux-note: #d97706;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      line-height: 1.5;
+      background: var(--bg-main);
+    }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 56px 0; border-bottom: 1px solid #e2e8f0; }
+    .bg-alt { background: var(--bg-alt); }
+    .bg-accent { background: var(--bg-accent); }
+
+    h1 { font-size: 32px; line-height: 1.25; margin-bottom: 16px; }
+    h2 { font-size: 26px; line-height: 1.3; margin-bottom: 12px; }
+    h3 { font-size: 18px; margin-bottom: 8px; }
+    p { margin-bottom: 12px; color: #334155; }
+    .subtitle { color: var(--text-muted); margin-bottom: 28px; max-width: 750px; }
+
+    /* Плашки с UX-комментариями */
+    .ux-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px dashed var(--ux-note);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    /* Сетки */
+    .grid-2 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center; }
+    .grid-2-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    /* Компоненты вайрфрейма */
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .img-placeholder {
+      background: #cbd5e1;
+      border: 2px dashed #94a3b8;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: #475569;
+      font-weight: 500;
+      min-height: 240px;
+    }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+    .pill {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .pill span { color: var(--primary); }
+
+    .btn-group { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 24px; }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+    .btn-sm { padding: 6px 14px; font-size: 13px; }
+
+    /* Таблица цен */
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 15px; }
+    th { background: #1e293b; color: #fff; }
+    td:nth-child(2) { font-weight: 700; text-align: right; }
+    td:nth-child(3) { width: 140px; text-align: right; }
+
+    /* Шаги процесса */
+    .step-num {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    /* Промежуточный CTA */
+    .mid-cta {
+      background: #1e293b;
+      color: #fff;
+      padding: 28px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      margin-top: 32px;
+    }
+    .mid-cta p { color: #cbd5e1; margin: 0; }
+
+    /* Карточки отзывов */
+    .review-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .procedure-video { margin: 28px auto 0; max-width: 760px; }
+    .procedure-video h3 { font-size: 17px; margin: 0 0 4px; }
+    .procedure-video-note { font-size: 13px; color: var(--text-muted); margin: 0 0 12px; }
+    .procedure-video video { width: 100%; max-height: 400px; object-fit: cover; border-radius: 14px; display: block; background: #000; }
+    .video-ph {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px; aspect-ratio: 16 / 9; background: #eef2f6; border: 1px dashed #cbd5e1;
+      border-radius: 14px; color: #64748b; font-size: 13px; text-align: center; padding: 12px;
+    }
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .review-source-link {
+      background: #f1f5f9;
+      padding: 3px 8px;
+      border-radius: 4px;
+      color: #334155;
+      text-decoration: none;
+      font-weight: 500;
+      white-space: nowrap;   /* метка платформы не рвётся на две строки */
+      flex: none;
+      font-size: 11px;
+      line-height: 1.3;
+    }
+    .review-source-link:hover { background: #e2e8f0; }
+    .review-service { margin-top: 6px; }
+    .review-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .review-footer a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .review-footer a:hover { text-decoration: underline; }
+
+    /* Теги других процедур */
+    .proc-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .proc-tag {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    /* Форма записи КАК БЛОК СТРАНИЦЫ (не футер) */
+    .service-form-box {
+      background: var(--bg-dark);
+      color: #fff;
+      padding: 40px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+    }
+    .service-form-box p { color: #cbd5e1; }
+    .social-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .social-pill {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .form-field { margin-bottom: 14px; }
+    .form-field label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 6px; }
+    .form-field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      font-size: 15px;
+    }
+
+    /* Блок медицинской верификации статьи (E-E-A-T) в теле страницы */
+    .medical-verification-box {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 20px 24px;
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.6;
+    }
+    .medical-verification-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2, .grid-2-equal, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .mid-cta { flex-direction: column; text-align: center; }
+      .service-form-box { padding: 24px; }
+    }
+
+
+    a.btn, a.btn-outline, a.proc-tag, a.social-pill { text-decoration: none; display: inline-block; }
+    a.btn:hover { background: #0b5c56; }
+    a.btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .spec-card { text-align: center; padding: 14px 10px; }
+    .spec-card strong { display: block; font-size: 20px; color: var(--primary); }
+    .spec-card span { font-size: 12px; color: var(--text-muted); }
+    /* Заглушки «До/После» — только для макета, на сайте не выводятся */
+    .ba-ph { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; border-radius: 8px; overflow: hidden; }
+    .ba-ph > div { aspect-ratio: 4 / 3; background: #f1f5f9; border: 1px dashed #cbd5e1; display: flex; align-items: center; justify-content: center; }
+    .ba-ph span { font-size: 13px; font-weight: 600; color: #94a3b8; letter-spacing: .02em; }
+    .card-contra { background: #fff8f8; border-color: #fecaca; }
+    .card-contra.span-2 { grid-column: span 2; }
+    .card-contra.span-3 { grid-column: span 3; }
+    .card-benefit { display: flex; gap: 12px; align-items: flex-start; }
+    .card-benefit .b-ico { flex: none; width: 34px; height: 34px; border-radius: 8px; background: var(--bg-accent); color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; }
+    .card-benefit b { display: block; font-size: 15px; margin-bottom: 3px; }
+    .card-benefit span { font-size: 13.5px; color: #334155; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips span { background: #fff; border: 1px solid var(--border); border-radius: 100px; padding: 7px 14px; font-size: 13.5px; color: #334155; }
+    .price-cat { background: #e6f2f5; color: #0f766e; font-weight: 700; font-size: 15px; padding: 12px 14px; }
+    .z-price { text-align: right; white-space: nowrap; }
+    .crumbs { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
+    .crumbs a { color: var(--text-muted); text-decoration: none; }
+    .crumbs a:hover { text-decoration: underline; }
+    .form-note { font-size: 12px; color: #94a3b8; margin-top: 10px; margin-bottom: 0; }
+    .form-note a { color: #cbd5e1; }
+    .review-note { font-size: 13px; color: var(--text-muted); margin: 0; }
+    .review-note a { color: var(--primary); }
+    .price-group-title { background: #f1f5f9; color: #1e293b; font-weight: 700; font-size: 14px; }
+    .unit-note { font-size: 13px; color: var(--text-muted); margin-top: 12px; }
+    .combo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .combo-item { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+    .combo-item b { display: block; margin-bottom: 4px; }
+    .combo-item span { font-size: 14px; color: #334155; }
+    @media (max-width: 768px) {
+      .hide-mobile { display: none !important; }
+      .combo-grid { grid-template-columns: 1fr; }
+      .card-contra.span-2, .card-contra.span-3 { grid-column: auto; }
+      h1 { font-size: 26px; }
+      h2 { font-size: 22px; }
+      section { padding: 36px 0; }
+      .service-form-box { padding: 22px; }
+      td, th { padding: 10px 10px; font-size: 14px; }
+      td:nth-child(3) { width: 96px; }
+      .btn-sm { padding: 6px 10px; font-size: 12px; }
+      .brand-cyr { display: none; }
+      .hero-grid { display: flex; flex-direction: column; gap: 0; }
+      .hero-grid > figure { order: 2; margin-top: 20px !important; }
+      .hero-grid > div { order: 1; }
+    }
+
+</style>
+</head>
+<body>
+
+<main>
+
+  <!-- 1. ПЕРВЫЙ ЭКРАН -->
+  <section class="bg-accent">
+    <div class="container">
+      <div class="crumbs"><a href="/">Главная</a> / <a href="/services/cosmetologija/">Косметология</a> / Приём косметолога</div>
+      <div class="grid-2 hero-grid">
+        <div>
+          <h1>Приём косметолога<span class="brand-cyr"> (консультация)</span> во Всеволожске</h1>
+          <p>Приём ведёт <b>врач-косметолог</b>: осмотр кожи, разбор жалоб и честный план — что делать сейчас, что можно отложить и какие процедуры вам не нужны. Приём длится 30–45 минут; если противопоказаний нет, процедуру можно сделать в тот же день. Клиника «Витамед» во Всеволожске — 15–20 минут от северных районов Петербурга, парковка бесплатная.</p>
+
+          <div class="pills">
+            <div class="pill">Приём <span>1 000 ₽</span></div>
+            <div class="pill">По акции <span>бесплатно</span></div>
+            <div class="pill hide-mobile">Визит <span>30–45 минут</span></div>
+            <div class="pill hide-mobile">Повторный осмотр <span>бесплатно</span></div>
+          </div>
+
+          <div class="btn-group">
+            <a href="#form" class="btn">Записаться на приём</a>
+            <a href="#prices" class="btn btn-outline">Смотреть цены</a>
+          </div>
+        </div>
+
+        <figure style="margin:0" class="hero-figure">
+          <img src="data:image/jpeg;base64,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" alt="Врач-косметолог осматривает кожу лица пациентки на приёме в клинике «Витамед»" width="800" height="600"
+               style="width:100%;height:auto;border-radius:12px;display:block">
+          <figcaption style="font-size:13px;color:var(--text-muted);margin-top:8px">Осмотр на приёме: врач оценивает тон, плотность и чувствительность кожи.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ЗАДАЧИ / ПОКАЗАНИЯ  -->
+  <section>
+    <div class="container">
+      <h2>С чем приходят на приём косметолога</h2>
+      <p class="subtitle">Приём нужен не только перед процедурой. Часто он нужен ровно затем, чтобы понять, какая процедура действительно ваша, а какая не решит задачу.</p>
+
+      <div class="grid-3" style="margin-bottom:24px">
+        <div class="card">
+          <h3>1. Возрастные изменения</h3>
+          <p style="font-size:14px">Морщины, носогубные складки, «гусиные лапки», опущение мягких тканей, брыли — врач определяет, что из этого решается аппаратом, что инъекцией, а что требует хирурга.</p>
+        </div>
+        <div class="card">
+          <h3>2. Качество кожи</h3>
+          <p style="font-size:14px">Тусклый и неровный тон, сухость и обезвоженность, расширенные поры, повышенная жирность, снижение тонуса и упругости.</p>
+        </div>
+        <div class="card">
+          <h3>3. Акне, постакне, пигментация</h3>
+          <p style="font-size:14px">Воспаления, следы от них, рубцы, гиперпигментация, купероз и сосудистые звёздочки — в том числе когда до этого лечение не помогало.</p>
+        </div>
+        <div class="card">
+          <h3>4. Выбор процедуры</h3>
+          <p style="font-size:14px">Вы не знаете, что делать: слишком много вариантов, противоречивые отзывы, процедуры предлагали в разных клиниках. Врач собирает план под вашу задачу и бюджет.</p>
+        </div>
+        <div class="card">
+          <h3>5. Проверка перед процедурой</h3>
+          <p style="font-size:14px">Нужно убедиться, что нет противопоказаний, и понять, сколько сеансов реально понадобится.</p>
+        </div>
+        <div class="card">
+          <h3>6. Второе мнение</h3>
+          <p style="font-size:14px">Вы уже начали лечение или курс и хотите понять, всё ли идёт правильно и стоит ли продолжать.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ЦЕНЫ -->
+  <section id="prices" class="bg-alt">
+    <div class="container">
+      <h2>Цены на приём косметолога</h2>
+      <p class="subtitle">Платный приём — это полноценная консультация с планом, а не разговор на пять минут. Повторный осмотр после процедуры бесплатный. Чтобы записаться, нажмите на нужную строку.</p>
+
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Услуга</th><th style="text-align:right">Цена</th><th></th></tr></thead>
+        <tbody>
+          <tr><td colspan="3" class="price-group-title">Косметолог</td></tr>
+          <tr>
+            <td>Первичный приём врача, консультация</td>
+            <td>1 000 ₽</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Повторный осмотр</td>
+            <td>Бесплатно</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+          <tr>
+            <td>Первичная консультация по эстетической коррекции</td>
+            <td>Бесплатно</td>
+            <td><a href="#form" class="btn btn-outline btn-sm">Записаться</a></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="unit-note"><b>Бесплатно</b> — по действующей акции для новых пациентов; уточните при записи, что акция распространяется на вашу консультацию.</p>
+    </div>
+  </section>
+
+  <!-- 6. ПРОЦЕДУРА + ПОДГОТОВКА + РЕАБИЛИТАЦИЯ -->
+  <section>
+    <div class="container">
+      <h2>Как проходит приём</h2>
+      <p class="subtitle">Приём занимает 30–45 минут. Подготовки не нужно — приходите с чистым лицом, без макияжа, если это возможно.</p>
+
+      <div class="grid-4" style="margin-bottom:24px">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Разговор</h3>
+          <p style="font-size:14px">Врач расспрашивает о жалобах, уходе, образе жизни, прошлых процедурах и препаратах, которые вы принимаете.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Осмотр кожи</h3>
+          <p style="font-size:14px">Оценивает тон, плотность, чувствительность, состояние сосудов и тип старения — при необходимости с увеличением и под лампой.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>План и смета</h3>
+          <p style="font-size:14px">Объясняет, какие методики подходят, в каком порядке их делать и сколько это будет стоить. Если задача решается не в косметологии — скажет и направит к нужному специалисту.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">4</div>
+          <h3>Дальше</h3>
+          <p style="font-size:14px">Можно записаться на процедуру — в тот же день или на удобную дату. План остаётся в карте, решение за вами.</p>
+        </div>
+      </div>
+
+      <div class="grid-1" style="margin-bottom:24px">
+        <div class="card bg-alt">
+          <h3>📋 Подготовка к приёму</h3>
+          <ul style="padding-left:18px;font-size:14px;color:#334155">
+            <li><b>Кожа:</b> придите без макияжа и тонального крема — так видно тон, сосуды и рельеф. Снять косметику можно и в клинике, но осмотр будет менее точным.</li>
+            <li><b>За 1–2 дня:</b> откажитесь от пилингов, скрабов и ретиноидов — раздражённая кожа искажает картину.</li>
+            <li><b>Документы:</b> паспорт для оформления карты, результаты анализов и заключения других врачей.</li>
+            <li><b>Лекарства:</b> список того, что принимаете постоянно, включая гормональные и разжижающие кровь.</li>
+            <li><b>Вопросы:</b> запишите заранее, что беспокоит и что хотите изменить.</li>
+          </ul>
+        </div>
+
+      </div>
+
+
+    </div>
+  </section>
+
+  <!-- 8. ВРАЧИ + ПРОМЕЖУТОЧНЫЙ CTA -->
+  <section>
+    <div class="container">
+      <h2>Кто ведёт приём</h2>
+      <p class="subtitle">Клиника «Витамед» — лицензия № ЛО-47-01-001926, выдана комитетом по здравоохранению Ленинградской области 30 июля 2018 г.</p>
+
+      <div class="grid-2-equal">
+        <div class="card" style="display:flex;gap:20px;align-items:center">
+          <img src="data:image/jpeg;base64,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" alt="Тарасов Виталий Вячеславович, дерматовенеролог и косметолог клиники «Витамед»" width="220" height="260" style="width:110px;height:130px;object-fit:cover;border-radius:8px;flex-shrink:0">
+          <div>
+            <h3>Тарасов Виталий Вячеславович</h3>
+            <p style="font-size:14px;color:var(--text-muted);margin-bottom:8px">Дерматовенеролог, косметолог</p>
+            <p style="font-size:13px;margin-bottom:12px">Страница врача, стаж и сертификаты по косметологии.</p>
+            <a href="/doctors/tarasov-v-v/" class="btn btn-outline btn-sm">Страница врача</a>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+          <h3>Все специалисты клиники</h3>
+          <p style="font-size:14px">Дерматокосметологи, которые выполняют процедуры — фото, образование, стаж.</p>
+          <a href="/doctors/" style="color:var(--primary);font-weight:600;font-size:14px">Перейти к списку врачей →</a>
+        </div>
+      </div>
+
+      <div class="mid-cta">
+        <div>
+          <h3 style="margin-bottom:4px">Не знаете, с чего начать?</h3>
+          <p style="font-size:14px">Запишитесь на приём: врач посмотрит кожу и скажет, какие процедуры имеют смысл именно в вашем случае.</p>
+        </div>
+        <a href="#form" class="btn" style="flex-shrink:0;background:#14b8a6">Записаться на приём</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FAQ + КАК ДОБРАТЬСЯ -->
+  <section class="bg-alt">
+    <div class="container">
+      <div class="grid-2-equal" style="align-items:start;margin-bottom:52px">
+        <div>
+          <h2>Вопросы и ответы</h2>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Сколько стоит приём косметолога?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Первичный приём врача-косметолога — 1 000 ₽. По действующей акции первичная консультация по эстетической коррекции для новых пациентов бесплатная, повторный осмотр после процедуры тоже бесплатный. Условия акции уточните при записи: она действует не бессрочно.</p></details>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Сколько длится приём?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">30–45 минут. Этого хватает на разговор, осмотр кожи и план: врач не сокращает консультацию до пяти минут, потому что от неё зависит выбор процедуры. Если вы пришли с результатами анализов или заключениями других врачей, возьмите их — это ускорит разбор.</p></details>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Можно ли сделать процедуру в день приёма?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Да, если нет противопоказаний и у клиники есть свободное время. Чаще всего так делают чистку, пилинг, биоревитализацию и аппаратные методики. Процедуры, требующие подготовки кожи или отмены препаратов, назначают на другую дату — врач скажет, за сколько дней до визита что нужно сделать.</p></details>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>К какому врачу идти — косметологу или дерматологу?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Если вопрос эстетический — тон, морщины, поры, пигментация, рубцы, — это косметолог. Если есть сыпь, зуд, подозрение на новообразование или воспаление, которое не проходит, нужен дерматолог: в «Витамед» приём ведёт один врач — дерматовенеролог и косметолог, он определит, что делать в первую очередь.</p></details>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Обязательно ли покупать процедуры после консультации?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Нет. Приём — самостоятельная услуга. Врач составляет план и уходит в карту; решение, когда и что делать, остаётся за вами. Вы можете взять паузу, посчитать бюджет или получить второе мнение — план от этого не сгорит.</p></details>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Что взять с собой на приём?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Паспорт. Если наблюдаетесь у дерматолога или сдавали анализы — результаты. Список препаратов, которые принимаете постоянно. Приходите по возможности без макияжа: так точнее видно тон и состояние кожи, но снять косметику можно и на месте.</p></details>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Врач будет навязывать процедуры?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Задача приёма — не продать, а выбрать. Если ваша задача решается уходом за кожей, врач скажет об этом и не предложит аппарат. Если методика не подходит по противопоказаниям, вам откажут — это нормальная часть работы врача.</p></details>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Сколько процедур понадобится?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">На приёме врач называет ориентир: одному достаточно одной процедуры, другому нужен курс с интервалом. Точное число зависит от исходного состояния кожи и задачи, поэтому обещать «три сеанса и всё» заранее никто не будет.</p></details>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Есть ли противопоказания к приёму?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">К самой консультации — нет, это осмотр и разговор. Ограничения относятся к процедурам, которые врач может предложить: беременность и лактация, онкологические заболевания, острые инфекции, нарушение целостности кожи в зоне. Всё это врач уточняет на приёме до того, как что-то предлагать.</p></details>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Нужно ли готовиться к приёму?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Специальной подготовки нет. Не обязательно приходить натощак и сдавать анализы заранее — если они понадобятся, врач скажет об этом на приёме. Придите без макияжа, если это возможно.</p></details>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Выдаёте ли заключение или план?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Да, врач записывает рекомендации в медицинскую карту: что делать, в каком порядке и с какими интервалами. Если план нужен на руки, попросите об этом на приёме — его распечатают или отправят вам.</p></details>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Можно ли прийти на приём с ребёнком или подростком?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Да, но до 15 лет — в сопровождении законного представителя. Подростковые вопросы — акне, расширенные поры, рубцы — врач разбирает на общем приёме; для гормональных причин может направить к эндокринологу или гинекологу.</p></details>
+          <details class="card" style="margin-bottom:8px;padding:0"><summary style="cursor:pointer;padding:14px;font-weight:600;list-style:none;display:flex;gap:8px"><span style="color:var(--primary);flex:none">+</span>Работаете ли вы с мужчинами?</summary><p style="font-size:14px;margin:0;padding:0 14px 14px 32px">Да, приём общий. Чаще всего мужчины приходят с расширенными порами, жирностью кожи, постакне после бритья и пигментацией; врач подбирает методику с учётом плотности кожи и роста волос.</p></details>
+        </div>
+
+        <div>
+          <h2>Как добраться из Петербурга</h2>
+          <p style="font-size:14px">Из Петербурга — по Колтушскому шоссе, это прямой въезд во Всеволожск. У клиники своя бесплатная парковка, вход со стороны шоссе.</p>
+          <div class="card" style="font-size:14px;margin-bottom:16px">
+            <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee"><span>Ржевка</span><b>10–15 мин</b></div>
+            <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee"><span>Ручьи</span><b>15 мин</b></div>
+            <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee"><span>Гражданка / Пискарёвка / Мурино</span><b>20–25 мин</b></div>
+            <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee"><span>Кудрово</span><b>25–30 мин</b></div>
+            <div style="display:flex;justify-content:space-between;padding:6px 0"><span>Центр города</span><b>35–40 мин</b></div>
+          </div>
+          <p style="font-size:14px"><b>Адрес:</b> Всеволожск, Колтушское шоссе, 44к1 (парковка бесплатная у входа).</p>
+          <a href="https://yandex.ru/maps/org/1352419238/" target="_blank" rel="nofollow noopener" class="btn btn-outline btn-sm">Открыть на Яндекс.Картах ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. ОТЗЫВЫ -->
+  <section>
+    <div class="container">
+      <h2>Отзывы пациентов</h2>
+      <div class="grid-3" style="margin-bottom:12px">
+        <div class="card review-card">
+          <div>
+            <div class="review-header">
+              <span><b>Ольга Лукина</b> • 11.08.2026</span>
+              <a href="https://yandex.ru/maps/org/1352419238/reviews?reviews%5BpublicId%5D=frqbv87vtg1wmb5gz1v84841jw&si=t20vn370t2ykwg9dd3m67cxbr0&utm_source=review" target="_blank" rel="nofollow noopener" class="review-source-link">Яндекс.Карты ↗</a>
+            </div>
+            <p style="font-size:14px;margin-bottom:0">«Отличный персонал, прекрасное обслуживание!»</p>
+          </div>
+          <div class="review-footer">Специалист: <a href="/doctors/tarasov-v-v/">Тарасов В. В.</a><div class="review-service">Услуга: <a href="/services/cosmetologija/priem-kosmetologa/">Консультация косметолога</a></div></div>
+        </div>
+        <div class="card review-card">
+          <div>
+            <div class="review-header">
+              <span><b>Светлана Самойлова</b></span>
+              <a href="https://2gis.ru/vsevolozhsk/firm/70000001022693680/tab/reviews" target="_blank" rel="nofollow noopener" class="review-source-link">2ГИС ↗</a>
+            </div>
+            <p style="font-size:14px;margin-bottom:0">«Обращаюсь только сюда по врачебной косметологии, а точнее процедурам омоложение. Хотел бы выразить огромную благодарность Тарасову В.В. Рекомендую этот медицинский центр!»</p>
+          </div>
+          <div class="review-footer">Специалист: <a href="/doctors/tarasov-v-v/">Тарасов В. В.</a><div class="review-service">Услуга: <a href="/services/cosmetologija/inektsionnaya/biorevitalizacija/">Биоревитализация</a></div></div>
+        </div>
+        <div class="card review-card">
+          <div>
+            <div class="review-header">
+              <span><b>Пациент</b> • 12.12.2025</span>
+              <a href="https://yandex.ru/maps/org/1352419238/reviews?reviews%5BpublicId%5D=kt9rh6262qgg1qh767xq1dtqdr&si=t20vn370t2ykwg9dd3m" target="_blank" rel="nofollow noopener" class="review-source-link">Яндекс.Карты ↗</a>
+            </div>
+            <p style="font-size:14px;margin-bottom:0">«Постоянно сдаю анализы тут. Девочки на ресепшене встречают с улыбкой, рассказывают, как правильно подготовиться.»</p>
+          </div>
+          <div class="review-footer">Специалист: <a href="/doctors/tarasov-v-v/">Тарасов В. В.</a><div class="review-service">Услуга: <a href="/services/laboratornaja-diagnostika/">Лабораторная диагностика</a></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. ДРУГИЕ ПРОЦЕДУРЫ -->
+  <section class="bg-alt" style="padding:40px 0">
+    <div class="container">
+      <h2>Другие процедуры клиники</h2>
+      <div class="proc-tags">
+        <a href="/services/cosmetologija/apparatnaya/rf-lifting-morpheus-8/" class="proc-tag">Morpheus 8</a>
+        <a href="/services/cosmetologija/apparatnaya/lazernaja-epiljacija-diolaze-xl/" class="proc-tag">Лазерная эпиляция Diolaze XL</a>
+        <a href="/services/cosmetologija/apparatnaya/fotoomolozhenie-lumecca/" class="proc-tag">Фотоомоложение Lumecca</a>
+        <a href="/services/cosmetologija/inektsionnaya/biorevitalizacija/" class="proc-tag">Биоревитализация</a>
+        <a href="/services/cosmetologija/inektsionnaya/botulinoterapija/" class="proc-tag">Ботулинотерапия</a>
+        <a href="/services/cosmetologija/uhodovaja/pillingi/" class="proc-tag">Пилинг лица</a>
+        <a href="/services/cosmetologija/uhodovaja/chistki/" class="proc-tag">Чистка лица и спины</a>
+        <a href="/services/cosmetologija/lechenie-rubtsov/" class="proc-tag">Лечение рубцов</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. ФОРМА + ВЕРИФИКАЦИЯ -->
+  <section id="form" style="border-bottom:none">
+    <div class="container">
+      <div class="service-form-box">
+        <div class="grid-2-equal">
+          <div>
+            <h2>Записаться на приём косметолога</h2>
+            <p style="font-size:14px;margin-bottom:20px">
+              Всеволожск, Колтушское шоссе, 44к1 • Пн–Пт 8:00–20:00, Сб 9:00–18:00<br>
+              +7 (812) 618-60-55
+            </p>
+            <a href="tel:+78126186055" class="btn" style="background:#0284c7">Позвонить: +7 (812) 618-60-55</a>
+
+            <div class="social-row">
+              <a href="https://api.whatsapp.com/send?phone=79111950893" target="_blank" rel="nofollow noopener" class="social-pill">WhatsApp +7 911 195-08-93</a>
+              <a href="https://vk.com/vitamed_vsev" target="_blank" rel="nofollow noopener" class="social-pill">ВКонтакте</a>
+              <a href="https://t.me/vitamedvsev" target="_blank" rel="nofollow noopener" class="social-pill">Telegram</a>
+              <a href="https://ok.ru/group/70000002848257" target="_blank" rel="nofollow noopener" class="social-pill">Одноклассники</a>
+            </div>
+          </div>
+
+          <div>
+            <form data-ajax-form="1" novalidate>
+              <!-- WEB_FORM_ID и sessid подставляются на боевом сайте при подключении к Битриксу -->
+              <input type="hidden" name="WEB_FORM_ID" value="">
+              <input type="hidden" name="sessid" value="">
+              <input type="hidden" name="PROCEDURE" value="Приём косметолога">
+              <div class="form-field">
+                <label for="zf-name">Как вас зовут</label>
+                <input id="zf-name" name="name" type="text" placeholder="Имя" required>
+              </div>
+              <div class="form-field">
+                <label for="zf-phone">Телефон</label>
+                <input id="zf-phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required>
+              </div>
+              <button type="submit" class="btn" style="width:100%;margin-top:4px">Записаться на консультацию</button>
+              <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="/politika-konfidentsialnosti/">политикой обработки персональных данных</a>. Перезвоним в течение рабочего дня, в часы работы клиники.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="medical-verification-box">
+        <div class="medical-verification-meta">
+          <span>👨‍⚕️ Медицинский текст согласован: дерматовенеролог, косметолог В. В. Тарасов</span>
+          <span>📅 Цены и состав процедуры проверены: 21.10.2026</span>
+        </div>
+        <p style="font-size:13px;margin-bottom:6px"><strong>Имеются противопоказания. Необходима консультация специалиста.</strong></p>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:0">
+          ООО «ВИТА», лицензия № ЛО-47-01-001926, выдана комитетом по здравоохранению Ленинградской области 30 июля 2018 г. Информация на странице носит справочный характер и не заменяет консультацию врача. Указанные сроки, число процедур и стоимость — ориентировочные; окончательный план лечения определяет врач после осмотра.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "MedicalClinic",
+ "@id": "https://vitamed-vsev.ru/#clinic",
+ "name": "Витамед",
+ "alternateName": "Клиника «Витамед» во Всеволожске",
+ "url": "https://vitamed-vsev.ru/",
+ "telephone": "+7 (812) 618-60-55",
+ "image": "https://vitamed-vsev.ru/upload/og/og-image-1200x630.jpg",
+ "priceRange": "₽₽",
+ "medicalSpecialty": [
+  "Dermatology"
+ ],
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "Колтушское шоссе, 44к1",
+  "addressLocality": "Всеволожск",
+  "addressRegion": "Ленинградская область",
+  "postalCode": "188640",
+  "addressCountry": "RU"
+ },
+ "geo": {
+  "@type": "GeoCoordinates",
+  "latitude": 60.0324854,
+  "longitude": 30.6363516
+ },
+ "openingHoursSpecification": [
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday"
+   ],
+   "opens": "08:00",
+   "closes": "20:00"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": "Saturday",
+   "opens": "09:00",
+   "closes": "18:00"
+  }
+ ],
+ "sameAs": [
+  "https://vk.com/vitamed_vsev",
+  "https://t.me/vitamedvsev",
+  "https://ok.ru/group/70000002848257"
+ ],
+ "hasCredential": {
+  "@type": "EducationalOccupationalCredential",
+  "credentialCategory": "Медицинская лицензия",
+  "identifier": "ЛО-47-01-001926",
+  "recognizedBy": {
+   "@type": "Organization",
+   "name": "Комитет по здравоохранению Ленинградской области"
+  }
+ }
+}
+</script>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "MedicalProcedure",
+ "name": "Приём косметолога (консультация) во Всеволожске",
+ "alternateName": [
+  "Приём косметолога",
+  "Консультация косметолога",
+  "Приём врача-косметолога"
+ ],
+ "description": "Консультация врача-косметолога: осмотр кожи, разбор жалоб и составление плана косметологических процедур.",
+ "url": "https://vitamed-vsev.ru/services/cosmetologija/priem-kosmetologa/",
+ "mainEntityOfPage": "https://vitamed-vsev.ru/services/cosmetologija/priem-kosmetologa/",
+ "procedureType": "https://schema.org/NoninvasiveProcedure",
+ "bodyLocation": "Кожа лица и тела",
+ "preparation": "Специальной подготовки не нужно. Придите по возможности без декоративной косметики, возьмите паспорт, результаты обследований и список принимаемых препаратов.",
+ "followup": "Врач записывает план процедур в медицинскую карту. При отсутствии противопоказаний процедуру можно выполнить в день приёма.",
+ "howPerformed": "Врач-косметолог расспрашивает о жалобах, уходе и прошлых процедурах, осматривает кожу, оценивает тон, плотность и чувствительность, затем составляет индивидуальный план процедур с интервалами и стоимостью."
+}
+</script>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Service",
+ "name": "Приём косметолога (консультация) во Всеволожске",
+ "serviceType": "Приём косметолога (консультация) во Всеволожске",
+ "description": "Консультация врача-косметолога: осмотр кожи, разбор жалоб и составление плана косметологических процедур.",
+ "url": "https://vitamed-vsev.ru/services/cosmetologija/priem-kosmetologa/",
+ "mainEntityOfPage": "https://vitamed-vsev.ru/services/cosmetologija/priem-kosmetologa/",
+ "provider": {
+  "@id": "https://vitamed-vsev.ru/#clinic"
+ },
+ "offers": {
+  "@type": "AggregateOffer",
+  "priceCurrency": "RUB",
+  "lowPrice": 1000,
+  "highPrice": 1000,
+  "offerCount": 3,
+  "availability": "https://schema.org/InStock",
+  "seller": {
+   "@id": "https://vitamed-vsev.ru/#clinic"
+  }
+ }
+}
+</script>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Главная",
+   "item": "https://vitamed-vsev.ru/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Косметология",
+   "item": "https://vitamed-vsev.ru/services/cosmetologija/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Приём косметолога",
+   "item": "https://vitamed-vsev.ru/services/cosmetologija/priem-kosmetologa/"
+  }
+ ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Сколько стоит приём косметолога?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Первичный приём врача-косметолога — 1 000 ₽. По действующей акции первичная консультация по эстетической коррекции для новых пациентов бесплатная, повторный осмотр после процедуры тоже бесплатный. Условия акции уточните при записи: она действует не бессрочно."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Сколько длится приём?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "30–45 минут. Этого хватает на разговор, осмотр кожи и план: врач не сокращает консультацию до пяти минут, потому что от неё зависит выбор процедуры. Если вы пришли с результатами анализов или заключениями других врачей, возьмите их — это ускорит разбор."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Можно ли сделать процедуру в день приёма?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Да, если нет противопоказаний и у клиники есть свободное время. Чаще всего так делают чистку, пилинг, биоревитализацию и аппаратные методики. Процедуры, требующие подготовки кожи или отмены препаратов, назначают на другую дату — врач скажет, за сколько дней до визита что нужно сделать."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "К какому врачу идти — косметологу или дерматологу?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Если вопрос эстетический — тон, морщины, поры, пигментация, рубцы, — это косметолог. Если есть сыпь, зуд, подозрение на новообразование или воспаление, которое не проходит, нужен дерматолог: в «Витамед» приём ведёт один врач — дерматовенеролог и косметолог, он определит, что делать в первую очередь."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Обязательно ли покупать процедуры после консультации?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Нет. Приём — самостоятельная услуга. Врач составляет план и уходит в карту; решение, когда и что делать, остаётся за вами. Вы можете взять паузу, посчитать бюджет или получить второе мнение — план от этого не сгорит."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Что взять с собой на приём?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Паспорт. Если наблюдаетесь у дерматолога или сдавали анализы — результаты. Список препаратов, которые принимаете постоянно. Приходите по возможности без макияжа: так точнее видно тон и состояние кожи, но снять косметику можно и на месте."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Врач будет навязывать процедуры?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Задача приёма — не продать, а выбрать. Если ваша задача решается уходом за кожей, врач скажет об этом и не предложит аппарат. Если методика не подходит по противопоказаниям, вам откажут — это нормальная часть работы врача."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Сколько процедур понадобится?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "На приёме врач называет ориентир: одному достаточно одной процедуры, другому нужен курс с интервалом. Точное число зависит от исходного состояния кожи и задачи, поэтому обещать «три сеанса и всё» заранее никто не будет."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Есть ли противопоказания к приёму?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "К самой консультации — нет, это осмотр и разговор. Ограничения относятся к процедурам, которые врач может предложить: беременность и лактация, онкологические заболевания, острые инфекции, нарушение целостности кожи в зоне. Всё это врач уточняет на приёме до того, как что-то предлагать."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Нужно ли готовиться к приёму?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Специальной подготовки нет. Не обязательно приходить натощак и сдавать анализы заранее — если они понадобятся, врач скажет об этом на приёме. Придите без макияжа, если это возможно."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Выдаёте ли заключение или план?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Да, врач записывает рекомендации в медицинскую карту: что делать, в каком порядке и с какими интервалами. Если план нужен на руки, попросите об этом на приёме — его распечатают или отправят вам."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Можно ли прийти на приём с ребёнком или подростком?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Да, но до 15 лет — в сопровождении законного представителя. Подростковые вопросы — акне, расширенные поры, рубцы — врач разбирает на общем приёме; для гормональных причин может направить к эндокринологу или гинекологу."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Работаете ли вы с мужчинами?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Да, приём общий. Чаще всего мужчины приходят с расширенными порами, жирностью кожи, постакне после бритья и пигментацией; врач подбирает методику с учётом плотности кожи и роста волос."
+   }
+  }
+ ]
+}
+</script>
+
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a63a7c8d0b995bae',t:'MTc5NjIxNjEzMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a63a7c8d0b995bae',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
